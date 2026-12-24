@@ -69,6 +69,11 @@ class Alfred5PackageTest(unittest.TestCase):
             self.assertIn(script_name, by_uid[action_uid]["config"]["script"])
             for fragment in expected_fragments[command] + ["artist of", "name of", "display notification"]:
                 self.assertIn(fragment, self.scripts[script_name], command)
+            if command.startswith("repeat"):
+                script = self.scripts[script_name]
+                self.assertIn("No current track", script, command)
+                self.assertIn("could not confirm", script, command)
+                self.assertLess(script.index("set song repeat"), script.index("current track"), command)
 
 
 if __name__ == "__main__":

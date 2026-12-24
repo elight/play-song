@@ -7,11 +7,24 @@ on run query
 			end if
 		end tell
 		tell application "Music"
-			set theTrack to current track
-			set trackName to name of theTrack as text
-			set artistName to artist of theTrack as text
-			set outputText to "repeat all: " & artistName & " - " & trackName
 			set song repeat to all
+			set trackName to "No current track"
+			set artistName to "Unknown artist"
+			try
+				set theTrack to current track
+				set trackName to name of theTrack as text
+				set artistName to artist of theTrack as text
+			on error
+				set trackName to "No current track"
+				set artistName to "Unknown artist"
+			end try
+			delay 2
+			set actualMode to song repeat as text
+			if actualMode is "all" then
+				set outputText to "repeat all: " & artistName & " - " & trackName
+			else
+				set outputText to "error: could not confirm repeat all: " & artistName & " - " & trackName
+			end if
 			display notification outputText with title "Music repeat"
 			return outputText
 		end tell
