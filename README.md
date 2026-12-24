@@ -82,6 +82,36 @@ shuffleoff
 shuffletoggle
 ```
 
+### Controlling the Music app's global repeat setting
+
+```
+repeat1
+```
+
+```
+repeatall
+```
+
+```
+repeatnone
+```
+
+The repeat commands also display and return the affected artist and song.
+
+### Suggesting less or more of the current track
+
+```
+suggestless
+```
+
+```
+suggestmore
+```
+
+These commands update the current track's recommendation flags and display and
+return the affected artist and song. The current track must be in your Music
+library; streaming-only tracks report an error.
+
 ### Queueing songs
 
 For any of the above filters, choosing a result with the `cmd` key held down
